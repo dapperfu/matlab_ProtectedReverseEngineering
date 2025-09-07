@@ -1,0 +1,28 @@
+MATLAB is selecting SOFTWARE OPENGL rendering.
+[?1h=
+                                                  < M A T L A B (R) >
+                                        Copyright 1984-2018 The MathWorks, Inc.
+                                        R2018a (9.4.0.813654) 64-bit (glnxa64)
+                                                   February 23, 2018
+
+ 
+To get started, type one of these: helpwin, helpdesk, or demo.
+For product information, visit www.mathworks.com.
+ 
+=== Testing All Generated Functions ===
+
+1. Testing secret_adder:
+  secret_adder(5, 10) = 15
+
+2. Testing secret_multiplier:
+  secret_multiplier(3, 4) = 12
+
+3. Testing secret_answerer:
+  secret_answerer() = 42
+
+4. Testing input type variations:
+  secret_adder([1,2], [3,4]) = [4  6]
+  secret_adder('hello', 'world') = [223  212  222  216  211]
+
+=== All Tests Completed ===
+[?1l>

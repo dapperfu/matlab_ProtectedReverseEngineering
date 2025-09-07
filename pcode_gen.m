@@ -18,5 +18,5 @@ rmpath(pcode_src);
 % Make sure path was removed.
 for script = scripts'
     fcns_found = which(fcn_name, '-all');
-    assert(len(fcns_found)==1)
+    assert(length(fcns_found)==1)
 end

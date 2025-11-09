@@ -23,13 +23,35 @@ git clone <this-repo>
 cd matlab_ProtectedReverseEngineering
 
 # Generate example .p files from source
-matlab -batch "run('pcode_gen.m')"
+matlab -batch "pcode_gen()"
 
-# Use the reverse engineering template
+# Generate wrappers for all .p files
+matlab -batch "generate_wrappers_batch()"
+
+# Test all functions
+matlab -batch "test_all_functions()"
+
+# Or use the reverse engineering template
 jupyter notebook ReverseEngineerThing.ipynb
 ```
 
-### 2. Understanding the Process
+### 2. Automated Analysis
+
+```matlab
+% Analyze a protected function
+report = generate_analysis_report('secret_adder2');
+
+% Save analysis results
+save_analysis_json(report, 'analysis_secret_adder.json');
+
+% Test wrapper correctness
+results = test_wrapper_correctness('secret_adder');
+
+% Run comprehensive test suite
+results = test_all_examples();
+```
+
+### 3. Understanding the Process
 
 The reverse engineering process involves creating wrapper functions that can call the protected code:
 
@@ -51,6 +73,36 @@ function varargout = myfunction(varargin)
     end
 end
 ```
+
+## New Features
+
+### Enhanced Tooling
+- **Automated Wrapper Generation**: `generate_wrapper()` and `generate_wrappers_batch()`
+- **Robust Error Handling**: Comprehensive error handling throughout all tools
+- **Batch Processing**: Process multiple files at once
+- **Dependency Resolution**: Automatic handling of nested function dependencies
+
+### Analysis Framework
+- **Function Signature Prediction**: `analyze_function_signature()`
+- **Input Type Analysis**: `analyze_input_types()`
+- **Output Structure Analysis**: `analyze_output_structure()`
+- **Behavior Prediction**: `predict_behavior()`
+- **Dependency Analysis**: `analyze_dependencies()`
+- **Comprehensive Reports**: `generate_analysis_report()`
+
+### Structured I/O
+- **JSON Support**: Save/load analysis results in JSON format
+- **Text Fallback**: Human-readable text format when JSON unavailable
+- **Structured Data**: Consistent data structures across all analysis tools
+
+### Comprehensive Examples
+- **Simple Examples**: Basic arithmetic (5 functions)
+- **Intermediate Examples**: String/array operations, conditionals (4 functions)
+- **Intermediate Nested**: Functions calling other protected functions (4 functions)
+- **Advanced Examples**: License checks, stateful, recursive (5 functions)
+- **Advanced Nested**: Complex workflows with multiple dependencies (4 functions)
+
+See [EXAMPLES.md](EXAMPLES.md) for detailed documentation of all examples.
 
 ## Detailed Examples
 
@@ -162,14 +214,67 @@ end
 matlab_ProtectedReverseEngineering/
 ├── README.md                    # This file
 ├── LICENSE                      # WTFPL License
-├── len.m                       # Python-style length function
-├── pcode_gen.m                 # Script to generate .p files from source
+├── EXAMPLES.md                  # Comprehensive examples guide
+├── SOURCE_ANALYSIS.md          # Source code analysis documentation
+├── pcode_gen.m                 # Enhanced script to generate .p files from source
+├── generate_wrapper.m          # Automated wrapper generation
+├── generate_wrappers_batch.m   # Batch wrapper generation
 ├── pcode_src/                  # Source MATLAB functions
-│   ├── secret_adder.m          # Example: addition function
-│   ├── secret_multiplier.m     # Example: multiplication function
-│   └── secret_answerer.m       # Example: orchestration function
-├── ForwardEngineeringBits.ipynb # Jupyter notebook for forward engineering
-└── ReverseEngineerThing.ipynb  # Jupyter notebook for reverse engineering
+│   ├── Simple examples:
+│   │   ├── secret_adder.m
+│   │   ├── secret_subtractor.m
+│   │   ├── secret_multiplier.m
+│   │   ├── secret_divider.m
+│   │   └── secret_power.m
+│   ├── Intermediate examples:
+│   │   ├── secret_string_concat.m
+│   │   ├── secret_array_sum.m
+│   │   ├── secret_conditional.m
+│   │   └── secret_loop_sum.m
+│   ├── Intermediate nested examples:
+│   │   ├── secret_calculator.m
+│   │   ├── secret_pipeline.m
+│   │   ├── secret_validator_chain.m
+│   │   └── secret_math_chain.m
+│   ├── Advanced examples:
+│   │   ├── secret_license_checker.m
+│   │   ├── secret_stateful_counter.m
+│   │   ├── secret_recursive_factorial.m
+│   │   ├── secret_matrix_operations.m
+│   │   └── secret_file_validator.m
+│   └── Advanced nested examples:
+│       ├── secret_orchestrator.m
+│       ├── secret_workflow_engine.m
+│       ├── secret_license_validator_chain.m
+│       └── secret_processing_pipeline.m
+├── Analysis Tools:
+│   ├── analyze_function_signature.m
+│   ├── analyze_input_types.m
+│   ├── analyze_output_structure.m
+│   ├── predict_behavior.m
+│   ├── analyze_dependencies.m
+│   ├── generate_analysis_report.m
+│   ├── analysis_framework.m
+│   ├── save_analysis_json.m
+│   ├── load_analysis_json.m
+│   ├── save_analysis_text.m
+│   └── load_analysis_text.m
+├── Test Suites:
+│   ├── test_all_functions.m
+│   ├── test_wrapper_correctness.m
+│   ├── batch_test.m
+│   ├── test_dependency_chain.m
+│   ├── test_simple_examples.m
+│   ├── test_intermediate_examples.m
+│   ├── test_intermediate_nested.m
+│   ├── test_advanced_examples.m
+│   ├── test_advanced_nested.m
+│   └── test_all_examples.m
+└── Jupyter Notebooks:
+    ├── ForwardEngineeringBits.ipynb
+    ├── ReverseEngineerThing.ipynb
+    ├── VararginPredictionTechniques.ipynb
+    └── TechnicalAnalysis.ipynb
 ```
 
 ## Advanced Techniques
@@ -283,12 +388,49 @@ end
 3. Add your examples and improvements
 4. Submit a pull request
 
+## Testing
+
+The project includes comprehensive test suites:
+
+```matlab
+% Test all examples by difficulty
+test_simple_examples()
+test_intermediate_examples()
+test_intermediate_nested()
+test_advanced_examples()
+test_advanced_nested()
+
+% Run all tests
+test_all_examples()
+
+% Test wrapper correctness
+test_wrapper_correctness('secret_adder')
+
+% Test dependency chains
+test_dependency_chain('secret_answerer')
+
+% Batch test all functions
+batch_test()
+```
+
+## Documentation
+
+All functions include comprehensive help documentation. Use `help function_name` in MATLAB to view documentation:
+
+```matlab
+help pcode_gen
+help generate_wrapper
+help analyze_function_signature
+help generate_analysis_report
+```
+
 ## Caveats
 
 - **OOP Classes**: Require different handling than regular functions
 - **Global Variables**: May need special consideration in wrappers
 - **Persistent Variables**: Can cause unexpected behavior
 - **Performance**: Wrappers add slight overhead
+- **Dependencies**: Nested functions require all dependencies to be available
 
 ## Legal
 
